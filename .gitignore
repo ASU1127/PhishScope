@@ -1,0 +1,22 @@
+node_modules/
+release/
+*.log
+*.code-workspace
+*.ndjson
+*.csv
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Classroom records and local artifacts
+Final-Project/
+*.docx
+*.pptx
+*.mp4
+.env*
+node_modules/
+release/
+__pycache__/
+*.zip
+*.ndjson
+*.log

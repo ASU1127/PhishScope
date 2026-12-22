@@ -1,0 +1,45 @@
+{
+  "name": "phishscope",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "demo": "node demo/serve.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/dom.mjs && node tests/registry.mjs && node tests/toolbar.mjs && node tests/grant.mjs",
+    "test:package": "node tests/package.mjs",
+    "test:live": "node tests/action.mjs && node tests/guard.mjs",
+    "test:rdap": "node tests/registry.mjs --online",
+    "check:format": "prettier --check src/**/*.ts src/ui/*.tsx src/ui/styles/*.css scripts/*.mjs tests/*.mjs tests/*.ts",
+    "verify": "npm run check && npm test && npm run build && npm run test:browser",
+    "release": "npm run check && npm test && npm run build && node scripts/release.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "htmlparser2": "^10.0.0",
+    "jsqr": "1.4.0",
+    "lucide-preact": "^0.577.0",
+    "postal-mime": "^2.6.1",
+    "preact": "^10.27.2",
+    "punycode": "2.3.1",
+    "tldts": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.33",
+    "@types/node": "^22.15.0",
+    "@types/punycode": "^2.1.4",
+    "esbuild": "^0.27.2",
+    "fflate": "^0.8.2",
+    "playwright-core": "^1.57.0",
+    "prettier": "^3.8.3",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3"
+  }
+}

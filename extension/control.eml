@@ -1,0 +1,12 @@
+From: Luma Campus <news@luma.example>
+Reply-To: Student Services <office@luma.example>
+Return-Path: <dispatch@news.luma.example>
+To: Student <learner@luma.example>
+Received: from dispatch.luma.example by mail.luma.example with ESMTP
+Authentication-Results: mail.luma.example; spf=pass smtp.mailfrom=luma.example;
+ dkim=pass header.d=luma.example; dmarc=pass header.from=luma.example
+Subject: Luma Campus - New library hours
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Campus library hours for this week are listed at https://library.luma.example/hours .

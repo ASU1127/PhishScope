@@ -1,0 +1,144 @@
+PhishScope 2.0.0    |    Verification runs
+17 December 2026    |    Windows, Node.js 24.14.1 and Chrome for Testing 149
+
+These are excerpts from local runs. Logs retain the original test names and
+counts. Timings are machine-specific. The checks cover software behaviour
+and arithmetic on controlled inputs. They cannot measure campus protection.
+
+TypeScript check
+----------------
+> phishscope@2.0.0 check
+> tsc --noEmit
+
+Exit code 0. No type errors reported.
+
+Engine tests
+------------
+> phishscope@2.0.0 test
+> node scripts/test.mjs
+
+✔ Address parsing accepts schemeless domains, IDNs, explicit ports and loopback (1.2273ms)
+✔ Malformed, non-web, ambiguous and oversized addresses fail closed (0.8756ms)
+✔ Public and private suffix boundaries remain distinct (0.2884ms)
+✔ Host rules reject public suffixes, paths, ports, wildcards and credentials (0.7315ms)
+✔ URL score bands have explicit boundaries and are capped (1.4084ms)
+✔ Identity detects substitutions, transpositions, exact brand prefixes and trusted roots (0.5923ms)
+✔ IDN alone is not a homograph finding (1.094ms)
+✔ An HTTPS address can be deceptive (1.7056ms)
+✔ Nested parameters are decoded locally, with no navigation (0.6228ms)
+✔ Normalized address evidence never retains credentials, path or parameter values (0.3925ms)
+✔ Classifier uses 19 host-only columns and never triggers a warning alone (1.5715ms)
+✔ Historical fingerprints are sorted fixed-width SHA-256 values (17.4275ms)
+✔ Evaluation partitions and every validation threshold are internally consistent (0.1473ms)
+✔ Page analysis distinguishes GET, insecure actions and inaccessible frames (0.4819ms)
+✔ A same-origin sign-in form is not sufficient evidence (0.3656ms)
+✔ Watched outbound link is different from watched page itself (0.5211ms)
+✔ Quoted sender and folded authentication fields are inspected (7.1213ms)
+✔ Legitimate aligned mail is a negative control (1.39ms)
+✔ A forged pass cannot erase a malicious link or override a failure (1.753ms)
+✔ Plain text has missing headers, Chinese cues and no raw body retention (0.9407ms)
+✔ HTML is tokenized, never rendered, and labels resolve separately from destinations (0.7023ms)
+✔ Repeated destinations do not multiply the same risk (0.7645ms)
+✔ Mail with RFC 2047 display name and quoted-printable payload (1.0094ms)
+✔ Attachment analysis records hashes and metadata, never the filename or content (4.4594ms)
+✔ MIME and input limits fail safely (13.5138ms)
+✔ Batch preserves row numbers, normalizes duplicates, and omits input text on export (1.6865ms)
+✔ RDAP enforces domain boundaries and standard registration events (3.5227ms)
+✔ Correlation ignores displayed-only domains and separates simulations (3.4439ms)
+✔ Dynamic site permissions are limited to a hostname and protocol (0.1614ms)
+✔ Image headers are checked before pixel decoding (0.2042ms)
+✔ Risk score drill-down uses the same cap and bands as the report (0.4178ms)
+✔ Imported RDAP data is bounded, domain-specific and explicitly local (2.7371ms)
+✔ Organization configuration requires literal names with valid domains (2.1837ms)
+✔ Custom organization links, sensitive forms and sender drift (1.8882ms)
+✔ Short URL and redirect inspection never grants a trusted exception (0.6105ms)
+✔ An image header alone does not authorize a URL lookup (0.3998ms)
+✔ Inactive JSON-shaped content cannot become a command or a saved policy (0.2687ms)
+✔ Overlong domains and URLs are rejected instead of truncated (0.144ms)
+✔ No term from mock submission paths or input labels enters the observation model (0.3361ms)
+✔ Page history deduplicates after JSON key reordering and preserves genuine changes (0.8848ms)
+✔ An emergency message requesting a secret is high risk without a URL (0.3067ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.4032
+
+Browser tests with offline registry fixtures
+--------------------------------------------
+> phishscope@2.0.0 test:browser
+> node tests/browser.mjs && node tests/dom.mjs && node tests/registry.mjs && node tests/toolbar.mjs && node tests/grant.mjs
+
+PASS Default settings are least privilege
+PASS Reject invalid schemes and recover without navigation
+PASS Active model, bundled fingerprints and optional registry consent
+PASS Synthetic .eml, malformed metadata, QR attachment and safe exports
+PASS Mail HTML, tracking images and embedded markup remain inert
+PASS QR image upload, invalid image, unsupported QR, JPEG and paste
+PASS Batch filter, deduplication, CSV and drill-down
+PASS Replay suspicious and control paths, group, filter and open
+PASS Interactive validation threshold leaves held-out values fixed
+PASS Cancelling the all-sites consent does not register monitoring
+PASS Watchlist editor, invalid rules, imported policy and persisted status
+PASS Custom identity across URL and email plus policy export
+PASS History off removes records and avoids retaining the next input
+PASS Language, dark mode, browser preferences and narrow viewport
+PASS No outgoing web requests during the offline workflow. No uncaught browser errors.
+PASS Closed submissions, button overrides, separate submitters, form name collisions, base URL, shadow root, embedded documents and redaction.
+PASS Actual action popup to the full analysis page.
+Registry HTTP 200 1125
+PASS Offline RDAP Consent, exact egress, date, score and saved result
+PASS Registrable domain remains visible. Protected tabs allow manual link analysis without visiting a destination.
+PASS Simulated browser denial leaves site monitoring off and unknown registration neutral.
+
+Local toolbar and monitoring checks
+-----------------------------------
+> phishscope@2.0.0 test:live
+> node tests/action.mjs && node tests/guard.mjs
+
+PASS Real toolbar action on the live safe fixture. High and low risk, rescan and popup height verified.
+Automatic monitoring, threshold, dynamic form, reload and revocation verified. {
+  guard: 'manual',
+  origins: [],
+  registered: [],
+  scores: [ 0, 100, 0 ],
+  warnings: 0
+}
+
+Source and browser archive checks
+---------------------------------
+> phishscope@2.0.0 test:package
+> node tests/package.mjs
+
+PASS Both archives match, Chrome loaded the extracted extension and connected the three simulated scans.
+
+Python / JavaScript arithmetic comparison
+-----------------------------------------
+Browser arithmetic matches Python for all validation thresholds and the locked test. {
+  counts: [ 163179, 34081, 37424 ],
+  matched: 68598,
+  unseen: 71505,
+  holdout: { tp: 7201, tn: 19570, fp: 762, fn: 9891 },
+  sites: 197295
+}
+
+Presentation walkthrough and guide
+----------------------------------
+PASS A. The score trial changed 87 to 34 without editing the report. Removing the test record restored the empty session.
+PASS B. Three sources at 100, 71 and 100 shared one site. Filtering gave one record. The control gave 0, 0 and 0.
+PASS C. Moving the validation slider left the held-out test counts unchanged.
+PASS Guide. Local example.com registration import showed 1995-08-14.
+PASS Guide. Local file incident.eml produced the expected score of 100.
+PASS Guide. Local file example.png produced the expected score of 71.
+PASS The complete rehearsal made no web requests and raised no browser errors.
+
+Rebuilding in an isolated copy
+------------------------------
+The rebuild from the source release matched all 23 files in the Chrome
+archive byte for byte. The outer course package includes these same files.
+The guard exercise uses a loopback-only test permission. It verifies the
+behaviour after permission is available. It does not automate a user's
+decision in Chrome's native consent prompt.

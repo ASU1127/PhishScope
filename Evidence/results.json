@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "source": "UCI PhiUSIIL 967",
+  "sourceSHA256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "input": 235795,
+  "invalid": 10,
+  "duplicates": 1099,
+  "conflicts": 1,
+  "testSites": 29683,
+  "modelSkipped": 85,
+  "sourceHits": 0,
+  "networkAttempts": 0,
+  "thresholds": {
+    "model": 0.49,
+    "review": 30,
+    "high": 65
+  },
+  "groups": {
+    "all": {
+      "n": 37424,
+      "modelOnly": {
+        "tp": 7201,
+        "fp": 762,
+        "tn": 19570,
+        "fn": 9891
+      },
+      "rules30": {
+        "tp": 1170,
+        "fp": 4,
+        "tn": 20328,
+        "fn": 15922
+      },
+      "default30": {
+        "tp": 3973,
+        "fp": 4,
+        "tn": 20328,
+        "fn": 13119
+      },
+      "rules65": {
+        "tp": 44,
+        "fp": 0,
+        "tn": 20332,
+        "fn": 17048
+      },
+      "default65": {
+        "tp": 76,
+        "fp": 0,
+        "tn": 20332,
+        "fn": 17016
+      }
+    },
+    "root": {
+      "n": 33559,
+      "modelOnly": {
+        "tp": 5622,
+        "fp": 762,
+        "tn": 19570,
+        "fn": 7605
+      },
+      "rules30": {
+        "tp": 649,
+        "fp": 4,
+        "tn": 20328,
+        "fn": 12578
+      },
+      "default30": {
+        "tp": 3088,
+        "fp": 4,
+        "tn": 20328,
+        "fn": 10139
+      },
+      "rules65": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 20332,
+        "fn": 13223
+      },
+      "default65": {
+        "tp": 19,
+        "fp": 0,
+        "tn": 20332,
+        "fn": 13208
+      }
+    },
+    "pathOrQuery": {
+      "n": 3865,
+      "modelOnly": {
+        "tp": 1579,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2286
+      },
+      "rules30": {
+        "tp": 521,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3344
+      },
+      "default30": {
+        "tp": 885,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2980
+      },
+      "rules65": {
+        "tp": 40,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3825
+      },
+      "default65": {
+        "tp": 57,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3808
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PhishScope | Phishing Protection",
+  "short_name": "PhishScope",
+  "description": "Inspect pages, messages, links and QR codes locally. Get evidence-based warnings and investigate related domains.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "PhishScope",
+    "default_popup": "popup.html",
+    "default_icon": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"}
+  },
+  "icons": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
+  "background": {"service_worker": "background.js", "type":"module"},
+  "options_page": "options.html",
+  "commands": {
+    "_execute_action": {"suggested_key":{"default":"Alt+Shift+P"}},
+    "open-scope": {"suggested_key":{"default":"Alt+Shift+U"},"description":"Open PhishScope scan center"}
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; worker-src 'self'; connect-src 'self' https://rdap.verisign.com https://rdap.publicinterestregistry.org https://pubapi.registry.google https://rdap.centralnic.com https://rdap.nominet.uk https://rdap.cnnic.cn https://rdap.org; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PhishScope · 本地演练室</title>
+    <link rel="icon" href="/logo.png" />
+    <link rel="stylesheet" href="/room.css" />
+    <script src="/room.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div><img src="/logo.png" width="36" height="36" alt="" />PhishScope <span>LAB</span></div>
+      <button type="button" id="lang">EN</button>
+    </header>
+    <main>
+      <div class="intro">
+        <small>LOCAL DEMONSTRATION</small>
+        <h1 data-en="Live protection lab">实时防护演练室</h1>
+        <p
+          data-en="Open the extension on this tab and enable protection for this site. Change the scenario below and look for the browser warning."
+        >
+          点击浏览器工具栏中的扩展，开启“本站实时防护”。在下方切换页面结构，观察分数和预警如何变化。
+        </p>
+      </div>
+      <section class="choices" aria-label="Scenario">
+        <button data-mode="clean" aria-pressed="true">
+          <small>01 / CONTROL</small><b data-en="Ordinary page">正常页面</b
+          ><span data-en="No sensitive fields">无敏感输入框</span>
+        </button>
+        <button data-mode="check" aria-pressed="false">
+          <small>02 / REVIEW</small><b data-en="Hidden destination">链接文字不符</b
+          ><span data-en="Displayed and actual hosts differ">显示域与目标域不同</span>
+        </button>
+        <button data-mode="high" aria-pressed="false">
+          <small>03 / ALERT</small><b data-en="Dynamic form">动态敏感表单</b
+          ><span data-en="Disabled fields · off-site target">禁用字段 · 跨站提交目标</span>
+        </button>
+      </section>
+      <section class="preview">
+        <div class="line"><small>DOM / PREVIEW</small><span data-en="Read only">不可提交</span></div>
+        <div id="structure"></div>
+      </section>
+      <section class="resources">
+        <div>
+          <h2 data-en="More samples">其他演示样本</h2>
+          <p data-en="Download a synthetic file and import it in Scan center.">
+            下载模拟文件后，可在扩展的检测中心导入。
+          </p>
+        </div>
+        <div>
+          <a href="/incident.eml" download data-en="Email · .eml">邮件 · .eml</a
+          ><a href="/example.png" download data-en="QR · .png">二维码 · .png</a>
+        </div>
+      </section>
+      <footer data-en="Local training data only. Forms are disabled. The server rejects all submissions.">
+        演练仅使用本机模拟数据。所有表单控件均已禁用，服务器拒绝任何提交。
+      </footer>
+    </main>
+  </body>
+</html>

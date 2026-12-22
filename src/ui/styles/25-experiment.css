@@ -1,0 +1,71 @@
+.score-test-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.score-calc {
+  background: var(--inset);
+  border-radius: 13px;
+  padding: 14px 15px;
+  margin-top: 15px;
+}
+.score-calc > svg {
+  margin-top: 12px;
+}
+.score-test-head > span:not(.badge) {
+  display: grid;
+  gap: 3px;
+}
+.score-test-head small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 580;
+}
+.score-test-head > span:not(.badge) b {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  line-height: 1.16;
+}
+.score-test-head > span:nth-child(3) b {
+  color: var(--accent);
+}
+.score-calc p.fine-print {
+  margin-top: 7px;
+}
+.score-choices {
+  margin-top: 13px;
+  max-height: 34vh;
+  overflow: auto;
+}
+.score-choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 11px 3px;
+}
+.score-choices label + label {
+  border-top: 1px solid var(--hair);
+}
+.score-choices input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+.score-choices input:not(:checked) + span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.score-choices code {
+  margin-left: auto;
+  color: var(--accent);
+}
+.score-choices + .modal-buttons {
+  justify-content: space-between;
+  margin-top: 15px;
+}
